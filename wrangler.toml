@@ -1,0 +1,46 @@
+name = "ai-bot-logger"
+main = "src/index.ts"
+compatibility_date = "2025-10-21"
+
+# Route configuration - UPDATE THIS for your domain
+# Replace "example.com" with your actual domain
+routes = [
+  { pattern = "example.com/*", zone_name = "example.com" }
+]
+
+# Environment variables
+[vars]
+# Backend selection: "supabase" | "d1" | "postgres" | "analytics-engine" | "webhook"
+BACKEND = "supabase"
+
+# Secrets (set via: wrangler secret put <KEY>)
+# SUPABASE_URL = "set via wrangler secret put"
+# SUPABASE_SERVICE_ROLE_KEY = "set via wrangler secret put"
+# POSTGRES_URL = "set via wrangler secret put"
+# WEBHOOK_URL = "set via wrangler secret put"
+# WEBHOOK_SECRET = "set via wrangler secret put"
+# API_KEY = "set via wrangler secret put" (optional, for analytics API protection)
+
+# ===== BACKEND CONFIGURATIONS =====
+
+# --- Cloudflare D1 Configuration ---
+# Uncomment and configure if using D1 backend
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "ai-bot-visits"
+# database_id = "your-database-id"
+
+# --- Cloudflare Analytics Engine Configuration ---
+# Uncomment if using Analytics Engine backend
+# [[analytics_engine_datasets]]
+# binding = "ANALYTICS"
+# dataset = "ai_bot_visits"
+
+# Observability configuration
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+invocation_logs = true

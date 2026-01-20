@@ -1,0 +1,28 @@
+{
+  "name": "ai-bot-logger",
+  "version": "2.0.0",
+  "description": "Cloudflare Worker to log AI bot visits - supports multiple backends",
+  "main": "src/index.ts",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "tail": "wrangler tail",
+    "d1:create": "wrangler d1 create ai-bot-visits",
+    "d1:execute": "wrangler d1 execute ai-bot-visits --file=./schemas/cloudflare-d1.sql"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "ai",
+    "bot",
+    "analytics",
+    "monitoring"
+  ],
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241127.0"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "@supabase/supabase-js": "^2.76.1"
+  }
+}
